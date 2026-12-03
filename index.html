@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+    <title>Trivia!</title>
+    <script>
+      window.onload = function () {
+        const botons = document.querySelectorAll("button.Correct, button.Incorrect");
+
+        botons.forEach(function (boton) {
+          boton.addEventListener("click", function () {
+
+            if (boton.classList.contains("Correct")) {
+              boton.style.backgroundColor = "green";
+              boton.style.color = "white";
+            } else {
+              boton.style.backgroundColor = "red";
+              boton.style.color = "white";
+            }
+            let next = boton.nextElementSibling;
+            while (next && !next.classList.contains("feedback")) {
+              next = next.nextElementSibling;
+            }
+
+            if (next) {
+              if (boton.classList.contains("Correct")) {
+                next.textContent = "Correct! ";
+                next.style.color = "green";
+              } else {
+                next.textContent = "Incorrect ";
+                next.style.color = "red";
+               }
+            }
+          });
+        });
+          const Correctanswers = ["avocado", "canberra", "pacific"];
+          const botonsCheck = document.querySelectorAll("button.check");
+
+          botonsCheck.forEach(function (boton, indice) {
+            boton.addEventListener("click", function () {
+              const input = boton.previousElementSibling;
+              const feedback = boton.nextElementSibling;
+              const answer = input.value.trim().toLowerCase();
+
+              if (answer === Correctanswers[indice]) {
+                feedback.textContent = "¡Correct! ";
+                feedback.style.color = "green";
+              } else {
+                feedback.textContent = "Incorrect. The answer was: " + Correctanswers [indice];
+                feedback.style.color = "red";
+              }
+            });
+          });
+        };
+
+    </script>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Trivia!</h1>
+    </div>
+
+    <div class="container">
+      <div class="section">
+        <h2>Part 1: Multiple Choice </h2>
+        <hr>
+        <ol>
+          <li><h3>How many sides does a trapezoid have? </h3> </li>
+          <button class = "Incorrect"> Three </button>
+          <button class = "Correct"> Four </button>
+          <button class = "Incorrect"> Six </button>
+          <p class="feedback"></p>
+          <li><h3>How many yards are in a mile? </h3> </li>
+          <button class = "Correct"> 1760 </button>
+          <button class = "Incorrect"> 90 </button>
+          <button class = "Incorrect"> 2455 </button>
+          <p class="feedback"></p>
+          <li><h3> What produces the majority of the breathable air on Earth? </h3></li>
+          <button class = "Incorrect"> Trees </button>
+          <button class = "Correct"> Oceans </button>
+          <button class = "Incorrect"> Animals</button>
+          <p class="feedback"></p>
+          <li><h3> Which astronomer is called out in "Bohemian Rhapsody"? </h3></li>
+          <button class = "Incorrect"> James Webb </button>
+          <button class = "Incorrect"> Isaac Newton </button>
+          <button class = "Correct"> Galileo Galilei </button>
+          <p class="feedback"></p>
+          <li><h3> What was the name of Joey's penguin in "Friends"? </h3></li>
+          <button class = "Incorrect"> Pengy </button>
+          <button class = "Incorrect"> Waddles </button>
+          <button class = "Correct"> Hugsy </button>
+          <p class="feedback"></p>
+          <li><h3> How many legs does a lobster have? </h3></li>
+          <button class = "Correct"> Ten </button>
+          <button class = "Incorrect"> None </button>
+          <button class = "Incorrect"> Two </button>
+          <p class="feedback"></p>
+          <li><h3> What was the first vegetable ever to be grown in space? </h3></li>
+          <button class = "Incorrect"> Carrot </button>
+          <button class = "Correct"> Potato </button>
+          <button class = "Incorrect"> Tomato </button>
+          <p class="feedback"></p>
+          <li><h3> The first text ever programmed and printed was? </h3></li>
+          <button class = "Incorrect"> Hello, word! </button>
+          <button class = "Incorrect"> Hi Bill Gates! </button>
+          <button class = "Correct"> Hell </button>
+          <p class="feedback"></p>
+          <li><h3> The record for the fastest player to reach 100 Premier League goals is held by: </h3></li>
+          <button class = "Incorrect"> Alan Shearer </button>
+          <button class = "Correct"> Erling Haaland </button>
+          <button class = "Incorrect"> Harry kane </button>
+          <p class="feedback"></p>
+          <li><h3> Which continent covers all four hemispheres of the Earth? </h3></li>
+          <button class = "Correct"> Africa </button>
+          <button class = "Incorrect"> Rusia </button>
+          <button class = "Incorrect"> Asia </button>
+          <p class="feedback"></p>
+        </ol>
+      </div>
+
+      <div class="section">
+        <h2>Part 2: Free Response</h2>
+        <hr>
+        <ol>
+          <li><h3> The main ingredient in guacamole is: </h3></li>
+          <input type ="text"></input>
+          <button class="check">Check Answer</button>
+          <p class="feedback"></p>
+          <li><h3> The capital of Australia is: </h3></li>
+          <input type ="text"></input>
+          <button class="check">Check Answer</button>
+          <p class="feedback"></p>
+          <li><h3> The largest ocean on Earth is the: </h3></li>
+          <input type ="text"></input>
+          <button class="check">Check Answer</button>
+          <p class="feedback"></p>
+        </ol>
+      </div>
+    </div>
+  </body>
+</html>
