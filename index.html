@@ -1,143 +1,351 @@
-<!DOCTYPE html>
+{% extends "layout.html" %}
 
-<html lang="en">
-  <head>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
-    <link href="styles.css" rel="stylesheet">
-    <title>Trivia!</title>
-    <script>
-      window.onload = function () {
-        const botons = document.querySelectorAll("button.Correct, button.Incorrect");
+{% block title %}
+This is my CS50 Journey
+{% endblock %}
 
-        botons.forEach(function (boton) {
-          boton.addEventListener("click", function () {
+{% block content %}
+<header class="hero">
+  <img src="{{ url_for('static', filename='hero_cs50.png') }}">
+</header>
+<main class="container px-5">
+  <div class="row g-5">
+    <div class=" col-md-8">
+      <article class="blog-post">
+        <h2 class="fs-4xl fw-light fg-emphasis-inverse mb-2 mt-4  border-bottom"> My CS50 Journey</h2>
+        <p class="blog-post-meta">December, 2026 by <a href="#">Patricia</a></p>
+        <p>This website is a personal companion guide for students taking CS50x,
+          Harvard's Introduction to Computer Science. Here you will find a
+          structured overview of each week, problem sets, and key concepts
+          that often trip up beginners. The goal is to help you stay
+          organized, understand what matters in each lecture, and feel less lost
+          when a problem set looks impossible. You can browse by week, search for
+          a specific problem, and keep track of the topics you have already
+          covered. Everything here is written from the perspective of someone who
+          has been through the course, so the explanations are practical rather
+          than theoretical. Whether you are just starting Week 0 or reviewing
+          pointers before the final project, this guide is meant to be a
+          companion where you might find some hints or advices from other collegues, leave your own opinion
+          and rank each problem difficulty according to your experience.</p>
+        <hr>
+        <p>CS50x teaches you the foundations of computer science and problem-solving through C, Python, SQL, HTML,
+          CSS, and JavaScript. Every week adds a new topic, and the course finishes with a final project you build
+          yourself. It is recommended for beginners with little or no programming experience, for students who want
+          a structured path into computer science, and for self-learners looking for a rigorous but accessible
+          starting
+          point.</p>
+        <section class="container py-5">
+          <h2 class="mb-4">Course Overview</h2>
+          <div class="row g-4">
+            <div class="col-md-6">
+              <h5>Week 0: Scratch 🐱</h5>
+              <p class="text-secondary">Fundamentals of computational thinking, loops, conditions, and variables.
+                You will learn about Unary, Binary, Decimal, ASCII, Unicode, RGB. Abstraction. Algorithms.
+                Running Times.
+              <p>Environment: <a href="https://scratch.mit.edu">Scratch</a> (visual programming, no syntax
+                required)</p>
+              </p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 1: C </h5>
+              <p class="text-secondary">Introduction to strongly-typed programming language, low-level
+                programming, syntax,
+                compilation, and data types. You will learn to use VS Code for the first time!</p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) + Linux terminal + C
+                compiler</p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 2: Arrays 📊</h5>
+              <p class="text-secondary">Compiling, debugging, Assembling,Linking. Debugging, and manipulating data
+                sequences in memory.
+                You will learn to use arrays, strings and Command-Line Arguments.
+              </p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) + Linux terminal + C
+                compiler</p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 3: Algorithms 🔍</h5>
+              <p class="text-secondary">Searching (Linear, Binary) and sorting (Bubble, Selection, Merge)
+                algorithms, alongside asymptotic 𝑂, Ω, Θ and recursion.</p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) + Linux terminal + C
+                compiler</p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 4: Memory 💾</h5>
+              <p class="text-secondary">Pointers, hexadecimal, addresses, and dynamic memory allocation
+                (<code>malloc()</code>, <code>free()</code>).</p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) + Linux terminal + C
+                compiler</p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 5: Data Structures 🌲</h5>
+              <p class="text-secondary">Building and managing custom structures: linked lists, hash tables, and
+                tries.</p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) + Linux terminal + C
+                compiler</p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 6: Python 🐍</h5>
+              <p class="text-secondary">Transitioning to a high-level, dynamically-typed language and rewriting
+                algorithmic solutions.</p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) + Python</p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 7: SQL 🗄</h5>
+              <p class="text-secondary">Designing, querying, and managing relational databases.</p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) + SQLite/SQL</p>
+            </div>
+            <div class="col-md-6">
+              <h5>Optional: Artificial Intelligence 🧠</h5>
+              <p class="text-secondary">Covers the OpenAI library in Python and the basics of AI: generative AI,
+                prompt engineering, Copilot, decision trees, machine learning, deep learning, and LLMs. A short
+                module between Week 7 and Week 8.</p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 8: HTML, CSS, JavaScript 🌐</h5>
+              <p class="text-secondary">Front-end web development, building UI layouts with CSS and Bootstrap, and
+                adding browser interactivity.</p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) + HTML/CSS/JavaScript</p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 9: Flask 🌶</h5>
+              <p class="text-secondary">Back-end web frameworks, dynamic routing, and handling web requests.</p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) + Flask </p>
+            </div>
+            <div class="col-md-6">
+              <h5>Week 10: Recap and The End 🙌</h5>
+              <p class="text-secondary">A recap of core CS concepts, a quiz show, and a look back at the course.
+              </p>
+            </div>
+            <div class="col-md-6">
+              <h5>Final Project 🚀</h5>
+              <p class="text-secondary">A capstone full-stack software project applying everything learned
+                throughout the course.</p>
+              <p>Environment: <a href="https://cs50.dev">VS Code</a> VS Code (cs50.dev) </p>
+            </div>
 
-            if (boton.classList.contains("Correct")) {
-              boton.style.backgroundColor = "green";
-              boton.style.color = "white";
-            } else {
-              boton.style.backgroundColor = "red";
-              boton.style.color = "white";
-            }
-            let next = boton.nextElementSibling;
-            while (next && !next.classList.contains("feedback")) {
-              next = next.nextElementSibling;
-            }
+            <h2 class="fs-4xl fw-light fg-emphasis-inverse mb-0 mt-0 border-bottom"> Tech Stack & Skills</h2>
+            <div class="row g-4 py-3 row-cols-1 row-cols-lg-3">
+              <div class="col d-flex align-items-start">
+                <div>
+                  <h3 class="fs-2xl">Programming Languages</h3>
+                  <p>Scratch, C/C++, Python, SQL, HTML5, CSS3, JavaScript
+                  </p>
+                </div>
+              </div>
+              <div class="col d-flex align-items-start">
+                <div>
+                  <h3 class="fs-2xl">Frameworks & Libraries</h3>
+                  <p>Flask, Jinja2, SQLite, Werkzeug Security	Hash, Bootstrap, CSS. </p>
+                </div>
+              </div>
+              <div class="col d-flex align-items-start">
+                <div>
+                  <h3 class="fs-2xl">Tools & Environments</h3>
+                  <p>Git & GitHub, VS Code, SQLite, Check50, Design50, Style50, Chrome DevTools</p>
+                </div>
+              </div>
+            </div>
 
-            if (next) {
-              if (boton.classList.contains("Correct")) {
-                next.textContent = "Correct! ";
-                next.style.color = "green";
-              } else {
-                next.textContent = "Incorrect ";
-                next.style.color = "red";
-               }
-            }
-          });
-        });
-          const Correctanswers = ["avocado", "canberra", "pacific"];
-          const botonsCheck = document.querySelectorAll("button.check");
-
-          botonsCheck.forEach(function (boton, indice) {
-            boton.addEventListener("click", function () {
-              const input = boton.previousElementSibling;
-              const feedback = boton.nextElementSibling;
-              const answer = input.value.trim().toLowerCase();
-
-              if (answer === Correctanswers[indice]) {
-                feedback.textContent = "¡Correct! ";
-                feedback.style.color = "green";
-              } else {
-                feedback.textContent = "Incorrect. The answer was: " + Correctanswers [indice];
-                feedback.style.color = "red";
-              }
-            });
-          });
-        };
-
-    </script>
-  </head>
-  <body>
-    <div class="header">
-      <h1>Trivia!</h1>
+      </article>
     </div>
 
-    <div class="container">
-      <div class="section">
-        <h2>Part 1: Multiple Choice </h2>
-        <hr>
-        <ol>
-          <li><h3>How many sides does a trapezoid have? </h3> </li>
-          <button class = "Incorrect"> Three </button>
-          <button class = "Correct"> Four </button>
-          <button class = "Incorrect"> Six </button>
-          <p class="feedback"></p>
-          <li><h3>How many yards are in a mile? </h3> </li>
-          <button class = "Correct"> 1760 </button>
-          <button class = "Incorrect"> 90 </button>
-          <button class = "Incorrect"> 2455 </button>
-          <p class="feedback"></p>
-          <li><h3> What produces the majority of the breathable air on Earth? </h3></li>
-          <button class = "Incorrect"> Trees </button>
-          <button class = "Correct"> Oceans </button>
-          <button class = "Incorrect"> Animals</button>
-          <p class="feedback"></p>
-          <li><h3> Which astronomer is called out in "Bohemian Rhapsody"? </h3></li>
-          <button class = "Incorrect"> James Webb </button>
-          <button class = "Incorrect"> Isaac Newton </button>
-          <button class = "Correct"> Galileo Galilei </button>
-          <p class="feedback"></p>
-          <li><h3> What was the name of Joey's penguin in "Friends"? </h3></li>
-          <button class = "Incorrect"> Pengy </button>
-          <button class = "Incorrect"> Waddles </button>
-          <button class = "Correct"> Hugsy </button>
-          <p class="feedback"></p>
-          <li><h3> How many legs does a lobster have? </h3></li>
-          <button class = "Correct"> Ten </button>
-          <button class = "Incorrect"> None </button>
-          <button class = "Incorrect"> Two </button>
-          <p class="feedback"></p>
-          <li><h3> What was the first vegetable ever to be grown in space? </h3></li>
-          <button class = "Incorrect"> Carrot </button>
-          <button class = "Correct"> Potato </button>
-          <button class = "Incorrect"> Tomato </button>
-          <p class="feedback"></p>
-          <li><h3> The first text ever programmed and printed was? </h3></li>
-          <button class = "Incorrect"> Hello, word! </button>
-          <button class = "Incorrect"> Hi Bill Gates! </button>
-          <button class = "Correct"> Hell </button>
-          <p class="feedback"></p>
-          <li><h3> The record for the fastest player to reach 100 Premier League goals is held by: </h3></li>
-          <button class = "Incorrect"> Alan Shearer </button>
-          <button class = "Correct"> Erling Haaland </button>
-          <button class = "Incorrect"> Harry kane </button>
-          <p class="feedback"></p>
-          <li><h3> Which continent covers all four hemispheres of the Earth? </h3></li>
-          <button class = "Correct"> Africa </button>
-          <button class = "Incorrect"> Rusia </button>
-          <button class = "Incorrect"> Asia </button>
-          <p class="feedback"></p>
-        </ol>
-      </div>
-
-      <div class="section">
-        <h2>Part 2: Free Response</h2>
-        <hr>
-        <ol>
-          <li><h3> The main ingredient in guacamole is: </h3></li>
-          <input type ="text"></input>
-          <button class="check">Check Answer</button>
-          <p class="feedback"></p>
-          <li><h3> The capital of Australia is: </h3></li>
-          <input type ="text"></input>
-          <button class="check">Check Answer</button>
-          <p class="feedback"></p>
-          <li><h3> The largest ocean on Earth is the: </h3></li>
-          <input type ="text"></input>
-          <button class="check">Check Answer</button>
-          <p class="feedback"></p>
-        </ol>
+    <div class="col-md-4">
+      <div class="p-2 mb-3 mt-3 box rounded">
+        <h4>Problem Sets</h4>
+        <ul>
+          <li>
+            Week 0
+            <ul>
+              <li>
+                scratch: Create your own story, game, animation, or anything else
+              </li>
+            </ul>
+            <p>If you need some inspiration:
+            <a href="/weeks/0">Problem Set 0</a>
+            </p>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            Week 1
+            <ul>
+              <li>
+                hello: Print a greeting, your first C program.
+              </li>
+              <li>
+                mario(less/more): Print Mario-style pyramids using loops and conditions.
+              </li>
+              <li>
+                cash: Calculate coins for change.
+              </li>
+              <li>
+                credit: Validate credit card numbers using Luhn’s algorithm
+              </li>
+            </ul>
+            <p>If you need some help:
+              <a href="/weeks/1">Problem Set 1</a>
+            </p>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            Week 2
+            <ul>
+              <li>
+                readability: Implement the Coleman-Liau index to calculate grade level for a given text
+              </li>
+              <li>
+                scrabble: Program in C that determines the winner of a Scrabble-like game.
+              </li>
+              <li>
+                caesar: shifting cipher.
+              </li>
+              <li>
+                substitution: substitution cipher.
+              </li>
+            </ul>
+            <p>If you need some help:
+              <a href="/weeks/2">Problem Set 2</a>
+            </p>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            Week 3
+            <ul>
+              <li>
+                sort: sorting algorithm.
+              </li>
+              <li>
+                plurality: A plurality vote counter.
+              </li>
+              <li>
+                runoff: A voting system.
+              </li>
+            </ul>
+            <p>If you need some help:
+              <a href="/weeks/3">Problem Set 3</a>
+            </p>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            Week 4
+            <ul>
+              <li>
+                volume: change the volume of a WAV audio file.
+              </li>
+              <li>
+                filter(less/more): Apply filters to images.
+              </li>
+              <li>
+                recover: Recover deleted images.
+              </li>
+            </ul>
+            <p>If you need some help:
+              <a href="/weeks/4">Problem Set 4</a>
+            </p>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            Week 5
+            <ul>
+              <li>
+                inheritance: simulate the inheritance of blood types.
+              </li>
+              <li>
+                speller: speel-check a file using a hash table.
+              </li>
+            </ul>
+            <p>If you need some help:
+              <a href="/weeks/5">Problem Set 5</a>
+            </p>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            Week 6
+            <ul>
+              <li>
+                hello: immplement hello in python.
+              </li>
+              <li>
+                mario(less/more): implement mario in python.
+              </li>
+              <li>
+                cash: implement cash in python.
+              </li>
+              <li>
+                credit: implement credit in python.
+              </li>
+              <li>
+                readability: implement readability in python.
+              </li>
+              <li>
+                dna: identify to whom a dna's sequence belongs.
+              </li>
+            </ul>
+            <p>If you need some help:
+              <a href="/weeks/6">Problem Set 6</a>
+            </p>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            Week 7
+            <ul>
+              <li>
+                songs: answer questions about a songs's database.
+              </li>
+              <li>
+                movies: query a movie database.
+              </li>
+              <li>
+                fiftyville: solve a very interesting mistery.
+              </li>
+            </ul>
+            <p>If you need some help:
+              <a href="/weeks/7">Problem Set 7</a>
+            </p>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            Week 8:
+            <ul>
+              <li>
+                trivia: create a webpage of trivia questions.
+              </li>
+              <li>
+                homepage: build a homepage.
+              </li>
+            </ul>
+            <p>If you need some help:
+              <a href="/weeks/8">Problem Set 8</a>
+            </p>
+          </li>
+        </ul>
+        <ul>
+          <li>
+            Week 9:
+            <ul>
+              <li>
+                birthdays: create a web applications to track birthdays.
+              </li>
+              <li>
+                finance: implement a website to "buy" and "sell stocks".
+              </li>
+            </ul>
+            <p>If you need some help:
+              <a href="/weeks/9">Problem Set 9</a>
+            </p>
+          </li>
+        </ul>
       </div>
     </div>
-  </body>
-</html>
+
+
+</main>
+{% endblock %}
