@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+        <title>{% block title %}This is my CS50 Journey{% endblock %}</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    </head>
+    <main>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark border-bottom" style="background-color: #141414;">
+            <div class="container">
+                <button class="btn btn-outline-light me-2" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#sidebarMenu" aria-controls="sidebarMenu">
+                    ☰
+                </button>
+
+                <a href="/" class="d-flex align-items-center mb-2 mb-lg-0 text-decoration-none navbar-brand">
+                    <span class="fs-4 fw-semibold">My CS50 Journey</span>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent"
+                    aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+
+                <div class="collapse navbar-collapse" id="navContent">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                        <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="weeksDropdown"
+                         role="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #141414;">
+                        Weeks
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="weeksDropdown" style="background-color: #141414;">
+                         {% for n in range(0, 11) %}
+                        <li><a class="dropdown-item" href="/weeks/{{ n }}">Week {{ n }}</a></li>
+                        {% endfor %}
+                        </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex me-3" role="search" action="/search" method="get">
+                        <input class="form-control me-2" type="search" name="q" placeholder="Search problems..."
+                            aria-label="Search" style="background-color: #141414;">
+                    </form>
+                    <div class="dropdown">
+                        <button class="btn p-0 border-top:8px bg-transparent" type="button" data-bs-toggle="dropdown"
+                            aria-expanded="false" aria-label="User menu">
+                            <img src="https://assets.ipp.cl/core/defaultAvatar.png" alt="User" class="rounded-circle"
+                                width="32" height="32" style="object-fit: cover;" style="background-color: #141414;">
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" style="background-color: #141414;">
+                            {% if session.user_id %}
+                            <li><a class="dropdown-item"  href="/logout">Logout</a></li>
+                            {% else %}
+                            <li><a class="dropdown-item" href="/login">Login</a></li>
+                            <li><a class="dropdown-item" href="/register">Register</a></li>
+                            {% endif %}
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </nav>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+        <!--barra lateral-->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarMenu" aria-labelledby="sidebarMenuLabel"
+            style="background-color: #141414; color: #fff;">
+            <div class="offcanvas-header">
+                <h2 class="offcanvas-title" id="sidebarMenuLabel">This is my CS50 Journey</h2>
+            </div>
+            <div class="offcanvas-body">
+                <p class="text-secondary small mb-0">A complementary guide for CS50x students</p>
+                <ul class="nav nav-pills flex-column">
+                    <li class="nav-item">
+                        <a class="nav-link text-white mt-0" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                    <span class="nav-link text-white border-bottom d-block ">Weeks:</span>
+                    <ul class="list-unstyled text-center mb-0">
+                   {% for n in range(0, 11) %}
+                   <li>
+                  <a class="nav-link text-white" href="/weeks/{{ n }}">Week {{ n }}</a>
+                 </li>
+                 {% endfor %}
+                 </ul>
+                 </li>
+                </ul>
+            </div>
+
+            <div class="offcanvas-body">
+
+            </div>
+        </div>
+    </main>
+        <footer>
+            <p>Disclaimer: This is my CS50 Journey is an independent, unofficial project. It is not affiliated with,
+                endorsed by, or sponsored by CS50, HarvardX, or Harvard University. CS50 is a trademark of Harvard
+                University. All opinions are my own. This site does not provide complete solutions to course problems
+                out of respect for CS50's academic honesty policy.</p>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+
+</html>
