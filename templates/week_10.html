@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+{% block title %}Week 10 — {{ week.title }}{% endblock %}
+{% block content %}
+<section class="container py-4">
+
+  <nav>
+    <a href="/">Home</a> &gt; Week 10
+  </nav>
+
+  <h1>Week 10 — {{ week.title }}</h1>
+  <p>{{ week.theme }}</p>
+  <p>{{ week.summary }}</p>
+
+  <h2>Final Project</h2>
+  <p>
+  Week 10 is different from the rest of the course. There are no problem sets, no
+  check50 tests, and no distribution code to build on. Instead, this is the week
+  where everything comes together: you design, build, and present a complete
+  application of your own.
+</p>
+
+<p>
+  The goal is not to solve a single isolated problem, but to demonstrate everything
+  learned across the previous nine weeks — from C and memory management to Python,
+  SQL, Flask, and web development — inside one coherent project. You choose the
+  idea, the stack, and the scope. You decide what "done" means.
+</p>
+<p>
+  If you are a future CS50x student reading this: good luck with your final
+  project. Pick something you genuinely care about, keep the scope realistic, and
+  remember that a project that works and is well explained is worth more than an
+  ambitious one that never ships.
+</p>
+<p>
+      This website(<strong>This is my CS50 Journey</strong>) is my final project and hope will
+     be helpful for future students of the cs50x.
+</p>
+
+  <h2>Comments</h2>
+  {% if session.user_id %}
+  <form method="post" action="/weeks/10/comment" class="comment-form">
+    <textarea name="body" required maxlength="1000" placeholder="Share your experience..."></textarea>
+    <button type="submit">Publish</button>
+  </form>
+  {% else %}
+  <p><a href="/login">Log in</a> to comment.</p>
+  {% endif %}
+
+  {% for c in comments %}
+  <div class="comment border-bottom py-2">
+    <strong>{{ c.username }}</strong> · <small>{{ c.created_at }}</small>
+    <p>{{ c.body }}</p>
+  </div>
+  {% else %}
+    <p>No comments yet.</p>
+  {% endfor %}
+
+  <div class="d-flex justify-content-between mt-4">
+    <a href="/weeks/9">← Week 9</a>
+  </div>
+
+</section>
+{% endblock %}
