@@ -117,9 +117,9 @@ def week(week_num):
         FROM votes v JOIN problems p ON v.problem_id = p.id
         WHERE p.week_id = ?
     """, week["id"])[0]["avg_rating"]
-
+    template = "week_10.html" if week["number"] == 10 else "week.html"
     return render_template(
-        "week.html",
+        template,
         week=week,
         problems=problems,
         chart_data=chart_data,
@@ -150,6 +150,23 @@ def vote(problem_id):
     week_num = db.execute("SELECT number FROM weeks WHERE id = ?", problem[0]["week_id"])[0]["number"]
     return redirect(f"/weeks/{week_num}")
 
+@app.route("/weeks/<int:week_num>/comment", methods=["POST"])
+@login_required
+def add_comment(week_num):
+    body = request.form.get("body", "").strip()
+    if not body or len(body) > 1000:
+        return redirect(f"/weeks/{week_num}")
+
+    week_rows = db.execute("SELECT id FROM weeks WHERE number = ?", week_num)
+    if not week_rows:
+        return render_template("apology.html"), 404
+
+    db.execute(
+        "INSERT INTO comments (week_id, user_id, body) VALUES (?, ?, ?)",
+        week_rows[0]["id"], session["user_id"], body
+    )
+    return redirect(f"/weeks/{week_num}")
+    
 @app.route("/search")
 def search():
     q = request.args.get("q", "").strip()
